@@ -37,6 +37,15 @@ enum class MassUnit(override val id: String, override val baseFactor: Double) : 
 enum class VolumeUnit(override val id: String, override val baseFactor: Double) : LinearUnit {
     MILLILITRE("ml", 1.0),
     LITRE("l", 1000.0),
+
+    // Brazilian kitchen measures.
+    XICARA("xicara", 240.0),
+    COLHER_DE_SOPA("colher_sopa", 15.0),
+    COLHER_DE_CHA("colher_cha", 5.0),
+    COLHER_DE_CAFE("colher_cafe", 2.5),
+    COPO_AMERICANO("copo_americano", 190.0),
+
+    // US customary measures.
     US_TEASPOON("us_tsp", 4.92892159375),
     US_TABLESPOON("us_tbsp", 14.78676478125),
     US_FLUID_OUNCE("us_fl_oz", 29.5735295625),
