@@ -35,12 +35,13 @@ shared/       Platform-independent logic (KMP library: android, iosArm64, iosSim
   src/commonMain/kotlin/dev/pitada/shared/
     data/       SQLDelight database factory and repositories
     di/         Koin modules
+    units/      Unit model (mass, volume, count, temperature) and same-dimension conversion
   src/commonMain/sqldelight/   .sq schema files (database name: PitadaDatabase)
 data/         JSON datasets (densities, …) validated against data/schema/*.schema.json
 scripts/      Repo tooling (validate-data.sh)
 ```
 
-Planned `shared` packages: `units`, `parser`, `scaling`, `rules`, `nutrition`, `pantry`, `data`.
+Planned `shared` packages: `parser`, `scaling`, `rules`, `nutrition`, `pantry`, `data`.
 Keep them as packages inside `shared` until there is a real reason to split modules.
 
 Base package: `dev.pitada` (`dev.pitada.app` for the UI, `dev.pitada.shared` for logic).
