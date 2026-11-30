@@ -30,12 +30,15 @@ Hard constraints (from the requirements):
 
 ```
 composeApp/   Compose Multiplatform UI; Android application + iOS framework (ComposeApp)
+              converter/ Converter screen; UI strings in Strings.kt (pt-BR + English)
 iosApp/       Xcode host that embeds the ComposeApp framework
 shared/       Platform-independent logic (KMP library: android, iosArm64, iosSimulatorArm64)
   src/commonMain/kotlin/dev/pitada/shared/
     data/       SQLDelight database factory and repositories
     di/         Koin modules
-    units/      Unit model (mass, volume, count, temperature), Brazilian measures, unit names
+    ingredients/ Ingredient catalog parsed from the bundled data/ datasets
+    units/      Unit model (mass, volume, count, temperature), Brazilian measures, unit names,
+                equivalents (volume↔mass via density) and amount formatting
   src/commonMain/sqldelight/   .sq schema files (database name: PitadaDatabase)
 data/         JSON datasets (densities, …) validated against data/schema/*.schema.json
 scripts/      Repo tooling (validate-data.sh)
@@ -70,3 +73,6 @@ open iosApp/iosApp.xcodeproj             # run on iOS
 - Never commit secrets, signing keys or `local.properties` (see `.gitignore`).
 - Datasets in `data/` must cite a source per entry. Each `data/<name>.json` has a matching
   `data/schema/<name>.schema.json`; CI runs `scripts/validate-data.sh`.
+- `:shared:embedDatasets` embeds every `data/*.json` into generated Kotlin
+  (`dev.pitada.shared.datasets`, e.g. `densitiesJson`), parsed with kotlinx.serialization.
+  Never hardcode dataset values in Kotlin, and never add a density without a real source.
